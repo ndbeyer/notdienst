@@ -812,6 +812,14 @@ details.contract h3:first-of-type {
 	opacity: 1;
 }
 
+/* Unterposten (Aufschlüsselung des Grundhonorars), eingerückt */
+.aufschluesselung li.unter {
+	padding-left: 16px;
+	font-size: 13px;
+	opacity: 0.8;
+	border-bottom-style: dashed;
+}
+
 .aufschluesselung li.summe {
 	border-bottom: 0;
 	font-weight: 700;

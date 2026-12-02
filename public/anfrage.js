@@ -84,7 +84,6 @@ const el = {
 	info: document.querySelector('#ergebnis-info'),
 	posten: document.querySelector('#posten'),
 	fonds: document.querySelector('#fonds'),
-	vergleichPosten: document.querySelector('#vergleich-posten'),
 	liste: document.querySelector('#apotheken-liste'),
 	status: document.querySelector('#status'),
 	senden: document.querySelector('#senden'),
@@ -188,13 +187,14 @@ function zeige(hinweis) {
 		<dt>Notdienstfonds zahlt Ihnen</dt><dd>− ${euro.format(NNF.betrag)}</dd>
 		<dt>${rest > 0 ? 'Ihr Eigenanteil' : 'Bleibt Ihnen übrig'}</dt><dd>${euro.format(Math.abs(rest))}</dd>`
 	el.fonds.hidden = false
-	el.posten.innerHTML = posten
-		.map((p) => `<li><span>${maskiere(p.name)}</span><span>${euro.format(p.betrag)}</span></li>`)
-		.join('')
-	const grund = grundhonorar()
-	el.vergleichPosten.innerHTML = [
-		...grund.posten.map((p) => `<li><span>${p.name}</span><span>${euro.format(p.betrag)}</span></li>`),
-		`<li class="summe"><span>Grundhonorar</span><span>${euro.format(grund.summe)}</span></li>`,
+	// Grundhonorar eingerückt direkt darunter aufschlüsseln (= Kosten einer angestellten Nacht).
+	const zeile = (p, klasse = '') =>
+		`<li${klasse && ` class="${klasse}"`}><span>${maskiere(p.name)}</span><span>${euro.format(p.betrag)}</span></li>`
+	const [grund, ...weitere] = posten
+	el.posten.innerHTML = [
+		zeile(grund),
+		...grundhonorar().posten.map((p) => zeile(p, 'unter')),
+		...weitere.map((p) => zeile(p)),
 	].join('')
 	form.classList.add('hat-ergebnis')
 }
