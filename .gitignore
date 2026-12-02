@@ -1,0 +1,14 @@
+node_modules/
+.env
+.DS_Store
+.scratch/
+.claude/settings.local.json
+# Arbeitsunterlagen, nicht Teil der Website
+selbstcheck-ergebnis*.pdf
+IMG_*.jpg
+# Originaldokumente mit persönlichen Daten – nicht veröffentlichen
+unterlagen/
+
+# Private Notizen und lokale Einstellungen – Repo ist öffentlich
+TODO.md
+.claude/

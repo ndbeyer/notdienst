@@ -1,0 +1,353 @@
+<!doctype html>
+<html lang="de">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Der Nachtapotheker – Dr. Andreas Beyer | Notdienst-Vertretung für Apotheken</title>
+		<meta
+			name="description"
+			content="Dr. Andreas Beyer, promovierter Apotheker, übernimmt Ihren Apotheken-Notdienst: Nachtdienste von 18 bis 8 Uhr, auch am Wochenende und an Feiertagen."
+		/>
+		<link rel="icon" href="/img/logo.svg?v=3" type="image/svg+xml" />
+		<link rel="stylesheet" href="/styles.css?v=44" />
+	</head>
+	<body>
+
+		<main>
+			<div class="hero">
+				<div class="wrap hero-raster">
+					<div class="hero-text">
+						<p class="marke"><img src="/img/logo.svg?v=3" alt="" width="40" height="40" />Der Nachtapotheker</p>
+						<h1>Ihren Notdienst übernimmt <span class="name">Apotheker Dr. Andreas Beyer</span></h1>
+						<p>
+							Ich vertrete Ihre Apotheke im Nachtdienst von 18 bis 8 Uhr –
+							zuverlässig, kurzfristig und ohne Personalaufwand für Ihr Team.
+						</p>
+					</div>
+					<figure class="portrait">
+						<img
+							src="/img/dr-andreas-beyer-gesicht.jpg?v=2"
+							alt="Dr. Andreas Beyer, Apotheker"
+							width="440"
+							height="440"
+						/>
+					</figure>
+				</div>
+			</div>
+
+			<section class="nachweise" id="nachweise">
+				<div class="wrap">
+					<div class="nachweise-dokumente">
+						<a class="dokument" href="/nachweise/approbationsurkunde.pdf" target="_blank" rel="noopener">
+							<img
+								src="/nachweise/approbationsurkunde.jpg"
+								alt="Approbationsurkunde von Andreas Beyer, ausgestellt am 27. Januar 2012 vom Landesamt für Gesundheit und Soziales Berlin"
+								width="640"
+								height="913"
+								loading="lazy"
+							/>
+							<span>Approbationsurkunde</span>
+						</a>
+						<a class="dokument" href="/nachweise/pruefungszeugnis.pdf" target="_blank" rel="noopener">
+							<img
+								src="/nachweise/pruefungszeugnis.jpg"
+								alt="Zeugnis über den Zweiten Abschnitt der Pharmazeutischen Prüfung, Note gut (1,80)"
+								width="640"
+								height="920"
+								loading="lazy"
+							/>
+							<span>Prüfungszeugnis</span>
+						</a>
+					</div>
+				</div>
+			</section>
+
+			<section>
+				<div class="wrap">
+					<h2>Was ich übernehme</h2>
+					<div class="grid">
+						<div class="card">
+							<h3>Nachtdienste</h3>
+							<p>Von 18:00 bis 8:00 Uhr am nächsten Morgen.</p>
+						</div>
+						<div class="card">
+							<h3>Wochenende &amp; Feiertage</h3>
+							<p>Auch Nächte am Wochenende und an Feiertagen – damit Ihr Team frei hat.</p>
+						</div>
+						<div class="card">
+							<h3>Kurzfristige Ausfälle</h3>
+							<p>Krankheit oder Urlaub im Team? Fragen Sie auch kurzfristig an.</p>
+						</div>
+					</div>
+				</div>
+			</section>
+
+			<section id="honorar">
+				<div class="wrap">
+					<h2>Ihr Notdienst – größtenteils aus dem Notdienstfonds bezahlt</h2>
+					<p class="lead">Wählen Sie Ihre Apotheke und sehen Sie, was nach der Fondspauschale übrig bleibt.</p>
+
+					<form id="anfrage" class="anfrage" novalidate>
+						<div class="rechner">
+							<div class="eingabe">
+								<div class="feld">
+									<label for="apotheke">Ihre Apotheke</label>
+									<div class="ort-zeile">
+										<div class="auswahl">
+											<input
+												id="apotheke"
+												name="apotheke"
+												placeholder="Name oder Ort, z. B. Kremmen"
+												autocomplete="off"
+												role="combobox"
+												aria-expanded="false"
+												aria-controls="apotheken-liste"
+												aria-autocomplete="list"
+											/>
+											<ul id="apotheken-liste" class="auswahl-liste" role="listbox" hidden></ul>
+										</div>
+										</div>
+								</div>
+								<div class="absenden">
+									<button class="button" type="submit" id="senden">Anfrage senden</button>
+									<span class="hinweis">Oder direkt anrufen: <a href="tel:+491629873949">0162 987 3949</a></span>
+								</div>
+								<p class="formular-status" id="status" role="status" hidden></p>
+							</div>
+
+							<div class="ergebnis" aria-live="polite">
+								<p class="ergebnis-titel" id="ergebnis-titel">Ihr Honorar</p>
+								<p class="preis" id="preis">– €</p>
+								<p class="ergebnis-info" id="ergebnis-info">Wählen Sie Ihre Apotheke aus der Liste.</p>
+								<dl class="fonds" id="fonds" hidden></dl>
+								<details class="aufschluesselung">
+									<summary>Wie setzt sich das zusammen?</summary>
+									<ul id="posten"></ul>
+									<p class="vergleich-titel">
+										So berechnet sich das Grundhonorar – genau das kostet Sie dieselbe Nacht mit angestelltem Apotheker:
+									</p>
+									<ul id="vergleich-posten"></ul>
+								</details>
+							</div>
+						</div>
+					</form>
+				</div>
+			</section>
+
+			<section id="lebenslauf">
+				<div class="wrap prose lebenslauf">
+					<h2>Lebenslauf</h2>
+
+					<div class="lebenslauf-spalten">
+						<div>
+						<h3>Berufserfahrung</h3>
+					<dl class="cv">
+						<dt>Seit 2025 · Notdienstvertretung</dt>
+						<dd>Adler Apotheke, Nauen</dd>
+						<dt>2025 – 2026 · Notdienstvertretung</dt>
+						<dd>Zieten-Apotheke, Neuruppin</dd>
+						<dt>2025 · Notdienstvertretung</dt>
+						<dd>Post-Apotheke, Falkensee</dd>
+						<dt>Seit 2019 · Softwareentwickler</dt>
+						<dd></dd>
+						<dt>2017 – 2018 · Quality Expert</dt>
+						<dd>Bayer Pharmaceuticals, Berlin</dd>
+						<dt>2016 – 2017 · Head of Production</dt>
+						<dd>Bayer Animal Health, Kiel</dd>
+						<dt>2013 – 2016 · Notdienstvertretung</dt>
+						<dd>Stern-Apotheke, Hamburg</dd>
+						<dt>2013 – 2016 · Notdienstvertretung</dt>
+						<dd>Pasteur-Apotheke, Hamburg</dd>
+						<dt>2012 · Apotheker in der Herstellung</dt>
+						<dd>Berlin-Chemie AG, Berlin</dd>
+					</dl>
+
+						</div>
+						<div>
+					<h3>Ausbildung</h3>
+					<dl class="cv">
+						<dt>2012 – 2015 · Promotion zum Dr. rer. nat.</dt>
+						<dd>
+							Universität Hamburg · Festkörperumwandlungen in pharmazeutischen Prozessen,
+							Schwerpunkt ko-amorphe Systeme. Fachartikel:
+							<span class="artikel"><a href="https://pubmed.ncbi.nlm.nih.gov/28392278/" target="_blank" rel="noopener" title="Improvement of the physicochemical properties of co-amorphous naproxen-indomethacin by naproxen-sodium · Int J Pharm 2017" aria-label="Fachartikel 1: Improvement of the physicochemical properties of co-amorphous naproxen-indomethacin by naproxen-sodium, Int J Pharm 2017">1</a><a href="https://pubmed.ncbi.nlm.nih.gov/27746228/" target="_blank" rel="noopener" title="Influence of the cooling rate and the blend ratio on the physical stability of co-amorphous naproxen/indomethacin · Eur J Pharm Biopharm 2016" aria-label="Fachartikel 2: Influence of the cooling rate and the blend ratio on the physical stability of co-amorphous naproxen/indomethacin, Eur J Pharm Biopharm 2016">2</a><a href="https://pubmed.ncbi.nlm.nih.gov/27130786/" target="_blank" rel="noopener" title="Preparation and recrystallization behavior of spray-dried co-amorphous naproxen-indomethacin · Eur J Pharm Biopharm 2016" aria-label="Fachartikel 3: Preparation and recrystallization behavior of spray-dried co-amorphous naproxen-indomethacin, Eur J Pharm Biopharm 2016">3</a><a href="https://pubmed.ncbi.nlm.nih.gov/26516832/" target="_blank" rel="noopener" title="Multivariate quantification of the solid state phase composition of co-amorphous naproxen-indomethacin · Molecules 2015" aria-label="Fachartikel 4: Multivariate quantification of the solid state phase composition of co-amorphous naproxen-indomethacin, Molecules 2015">4</a></span>
+						</dd>
+						<dt>2012 · Approbation als Apotheker</dt>
+						<dd>
+							Landesamt für Gesundheit und Soziales (LAGeSo), Berlin ·
+							<a class="fundstelle" href="/nachweise/approbationsurkunde.pdf" target="_blank" rel="noopener"
+								>Approbationsurkunde</a
+							>
+						</dd>
+						<dt>2011 · Praktisches Jahr</dt>
+						<dd>Berlin-Chemie AG, Berlin-Adlershof, und Nordring-Apotheke, Berlin</dd>
+						<dt>2010 · Zweiter Abschnitt der Pharmazeutischen Prüfung</dt>
+						<dd>
+							Note gut (1,80) ·
+							<a class="fundstelle" href="/nachweise/pruefungszeugnis.pdf" target="_blank" rel="noopener"
+								>Zeugnis</a
+							>
+						</dd>
+						<dt>2006 – 2010 · Studium der Pharmazie</dt>
+						<dd>Freie Universität Berlin</dd>
+					</dl>
+						</div>
+					</div>
+
+				</div>
+			</section>
+
+			<section id="vertrag">
+				<div class="wrap prose">
+					<h2>Honorarvertrag (Entwurf)</h2>
+					<ul class="chips">
+						<li>Keine fachlichen oder organisatorischen Weisungen, keine Einbindung in Dienstpläne (§ 2)</li>
+						<li>Jede Anfrage kann ohne Begründung abgelehnt werden (§ 3)</li>
+						<li>Pauschalhonorar je Dienst statt Stundenlohn, keine Lohnfortzahlung oder Urlaub (§ 4)</li>
+						<li>Eigene Berufshaftpflicht für selbständige Apotheker (§ 5)</li>
+						<li>Tätigkeit für mehrere Apotheken und eigener Marktauftritt (§ 6)</li>
+					</ul>
+
+					<div class="nachweise-dokumente einzeln">
+						<a class="dokument" href="/vertrag/honorarvertrag.pdf?v=15" target="_blank" rel="noopener">
+							<img
+								src="/vertrag/honorarvertrag.jpg?v=15"
+								alt="Erste Seite des Honorarvertrags für die Notdienstvertretung"
+								width="640"
+								height="905"
+								loading="lazy"
+							/>
+							<span>Honorarvertrag als PDF</span>
+						</a>
+					</div>
+				</div>
+			</section>
+
+			<section id="selbstaendigkeit">
+				<div class="wrap prose">
+					<h2>Selbständige Vertretung: die Rechtsgrundlagen</h2>
+
+					<h3>Die Auffassung der Sozialversicherung</h3>
+					<p>
+						Rentenversicherung, Krankenkassen und Bundesagentur für Arbeit legen in ihrem gemeinsamen
+						Rundschreiben fest, wann Praxis- und Apothekenvertreter selbständig sind:
+					</p>
+					<blockquote class="zitat">
+						<p>
+							„Vertreter eines niedergelassenen Arztes oder Zahnarztes, die bei Krankheit, Urlaub oder der
+							Teilnahme des Praxisinhabers an Fortbildungen die Praxis weiterführen, sind dann nicht als
+							sozialversicherungspflichtig anzusehen, wenn sie keinen Beschränkungen unterliegen, die über die
+							Verpflichtung zur Benutzung der Praxisräume, zur Einhaltung der Sprechstunden und zur Abrechnung
+							im Namen des Vertretenden hinausgehen […]. Gleiches gilt sinngemäß für Vertreter eines
+							Apothekers.“
+						</p>
+						<cite>
+							Gemeinsames Rundschreiben „Statusfeststellung von Erwerbstätigen“ vom 01.04.2022, Anlage 5,
+							Eintrag „Vertreter eines niedergelassenen Arztes, Zahnarztes oder Apothekers“ ·
+							<a
+								class="fundstelle"
+								href="https://www.tk.de/resource/blob/2125872/98c302ed0a2e34b32bb95ac5e3f5e1ba/rs-statusfeststellung-01-04-2022-data.pdf#page=140"
+								target="_blank"
+								rel="noopener"
+								>Auszug im PDF, S. 140–141</a
+							>
+							·
+							<a
+								class="fundstelle"
+								href="https://rvrecht.deutsche-rentenversicherung.de/SharedDocs/rvRecht/05_Normen_und_Vertraege/10_Rundschreiben_SpV/95_vers_recht_abh_besch_statusfeststellung/rssp_2019_03_21_a05.html"
+								target="_blank"
+								rel="noopener"
+								>Anlage 5 bei der Rentenversicherung</a
+							>
+						</cite>
+					</blockquote>
+					<h3>Rechtsprechung</h3>
+					<dl class="cv">
+						<dt>
+							LSG Nordrhein-Westfalen, Urteil vom 10.06.2020 ·
+							<a href="https://nrwe.justiz.nrw.de/sgs/lsg_nrw/j2020/NRWE_L_8_BA_6_18.html" target="_blank" rel="noopener"
+								>L 8 BA 6/18</a
+							>
+						</dt>
+						<dd>
+							Vertretungsapotheker sind selbständig. Wer die Apotheke allein leitet, ist nicht in den Betrieb
+							eingegliedert und unterliegt keinen Weisungen.
+							<a
+								class="fundstelle"
+								href="https://nrwe.justiz.nrw.de/sgs/lsg_nrw/j2020/NRWE_L_8_BA_6_18.html#:~:text=die%20alleinige%20Leiterin%20der%20Apotheke"
+								target="_blank"
+								rel="noopener"
+								>Auszug</a
+							>
+							Öffnungs- und Anwesenheitspflichten folgen aus der ApBetrO, nicht aus Weisungen der Inhaberin.
+							<a
+								class="fundstelle"
+								href="https://nrwe.justiz.nrw.de/sgs/lsg_nrw/j2020/NRWE_L_8_BA_6_18.html#:~:text=kann%20damit%20nicht%20Inhalt%20eines%20einseitigen%20arbeitgeberseitigen%20Weisungsrechts"
+								target="_blank"
+								rel="noopener"
+								>Auszug</a
+							>
+							Für Selbständigkeit sprach außerdem die Tätigkeit für rund 40 Apotheken.
+							<a
+								class="fundstelle"
+								href="https://nrwe.justiz.nrw.de/sgs/lsg_nrw/j2020/NRWE_L_8_BA_6_18.html#:~:text=ein%20weiteres%20Indiz%20f%C3%BCr%20eine%20selbstst%C3%A4ndige%20T%C3%A4tigkeit"
+								target="_blank"
+								rel="noopener"
+								>Auszug</a
+							>
+						</dd>
+						<dt>
+							LSG Nordrhein-Westfalen, Urteil vom 22.11.2023 ·
+							<a
+								href="https://nrwe.justiz.nrw.de/sgs/lsg_nrw/j2023/L_8_BA_222_18_Urteil_20231122.html"
+								target="_blank"
+								rel="noopener"
+								>L 8 BA 222/18</a
+							>
+						</dt>
+						<dd>
+							Das Gericht hält ausdrücklich an seiner Entscheidung von 2020 fest.
+							<a
+								class="fundstelle"
+								href="https://nrwe.justiz.nrw.de/sgs/lsg_nrw/j2023/L_8_BA_222_18_Urteil_20231122.html#:~:text=an%20der%20auch%20f%C3%BCr%20den%20vorliegenden%20Fall%20ausdr%C3%BCcklich%20festgehalten%20wird"
+								target="_blank"
+								rel="noopener"
+								>Auszug</a
+							>
+						</dd>					</dl>
+
+					<h3>Wenn Sie es ganz genau wissen wollen</h3>
+					<p>
+						Verbindlich entscheidet die DRV Bund im kostenlosen
+						<a
+							href="https://www.deutsche-rentenversicherung.de/DRV/DE/Rente/Arbeitnehmer-und-Selbststaendige/03_Selbststaendige/statusfeststellungsverfahren.html"
+							target="_blank"
+							rel="noopener"
+							>Statusfeststellungsverfahren</a
+						>, das ich auf Wunsch beantrage. Ein Nachzahlungsrisiko entsteht so nicht: Entweder stellen wir den
+						Antrag vor dem ersten Dienst und ich starte nach dem Bescheid
+						(<a href="https://www.gesetze-im-internet.de/sgb_4/__7a.html" target="_blank" rel="noopener"
+							>§ 7a Abs. 4a SGB IV</a
+						>), oder ich starte sofort und wir beantragen innerhalb eines Monats – dann gilt mit meiner Zustimmung eine etwaige
+						Versicherungspflicht erst ab dem Bescheid
+						(<a href="https://www.gesetze-im-internet.de/sgb_4/__7a.html" target="_blank" rel="noopener"
+							>§ 7a Abs. 5 SGB IV</a
+						>).
+					</p>
+					<p class="note">
+						Diese Übersicht ist keine Rechtsberatung. Das Rundschreiben bindet die Sozialversicherungsträger, nicht
+						die Gerichte. Ein Urteil gilt unmittelbar nur für den entschiedenen Fall.
+					</p>
+				</div>
+			</section>
+		</main>
+
+		<footer>
+			<div class="wrap">
+				<span>© 2026 Dr. Andreas Beyer</span>
+				<span><a href="/impressum">Impressum</a> · <a href="/datenschutz">Datenschutz</a> · Apothekenliste: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap-Mitwirkende</a></span>
+			</div>
+		</footer>
+		<script src="/anfrage.js?v=27" defer></script>
+	</body>
+</html>

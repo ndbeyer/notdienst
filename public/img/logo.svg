@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Der Nachtapotheker">
+	<defs>
+		<mask id="sichel">
+			<rect width="64" height="64" fill="#fff" />
+			<circle cx="40" cy="25" r="19" fill="#000" />
+		</mask>
+	</defs>
+	<!-- Mondsichel -->
+	<circle cx="29" cy="34" r="25" fill="#1f3a5f" mask="url(#sichel)" />
+	<!-- Apotheken-Kreuz in der Sichel -->
+	<path fill="#0a7d4f" d="M37.5 18h5v7.5H50v5h-7.5V38h-5v-7.5H30v-5h7.5z" />
+</svg>

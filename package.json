@@ -1,0 +1,12 @@
+{
+	"name": "notdienst",
+	"version": "0.1.0",
+	"private": true,
+	"devDependencies": {
+		"serve": "^14.2.8"
+	},
+	"scripts": {
+		"dev": "serve public -l 4300",
+		"apotheken": "node scripts/apotheken-laden.mjs"
+	}
+}
