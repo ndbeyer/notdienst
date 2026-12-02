@@ -28,10 +28,6 @@ const ANGESTELLT = {
 	arbeitstage: 250,
 }
 
-// Pauschale aus dem Nacht- und Notdienstfonds (NNF) je Vollnotdienst (20–6 Uhr).
-// Der DAV setzt sie jedes Quartal neu fest: dav-notdienstfonds.de
-const NNF = { betrag: 566.85, stand: '2. Quartal 2026' }
-
 // Anfahrt: Hin- und Rückweg, Kilometerpauschale plus Fahrzeit als Arbeitszeit.
 const KM_SATZ = 0.3
 const FAHRZEIT_SATZ = 25
@@ -43,19 +39,52 @@ const cent = new Intl.NumberFormat('de-DE', { style: 'currency', currency: 'EUR'
 const maskiere = (text) =>
 	String(text).replace(/[&<>"]/g, (z) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[z])
 
-function berechne(entfernung) {
+function anfahrt(entfernung) {
 	const km = entfernung.km * 2
 	const stunden = km / SCHNITT_KMH
+	return {
+		name: `Anfahrt ${km} km × ${cent.format(KM_SATZ)} + ${stunden.toFixed(1).replace('.', ',')} h Fahrzeit`,
+		betrag: km * KM_SATZ + stunden * FAHRZEIT_SATZ,
+	}
+}
+
+const aufZehn = (posten) => Math.round(posten.reduce((s, p) => s + p.betrag, 0) / 10) * 10
+
+// Honorar: Grundhonorar (= Kosten einer angestellten Nacht) + Anfahrt.
+function berechne(entfernung) {
+	const posten = [{ name: 'Grundhonorar Nachtdienst', betrag: Math.round(grundhonorar().summe) }, anfahrt(entfernung)]
+	return { posten, summe: aufZehn(posten) }
+}
+
+// Anstellung: Bruttolohn je Nacht = Tarif + 20 % + Anfahrt. Die Apotheke trägt
+// zusätzlich Arbeitgeberanteil, Umlagen und – wie beim Grundhonorar – den
+// Anteil für bezahlten Urlaub und Krankheit. Damit sind beide Wege vergleichbar.
+function lohn(entfernung) {
+	const a = ANGESTELLT
+	const prozent = new Intl.NumberFormat('de-DE', { style: 'percent', maximumFractionDigits: 2 }).format
+	const ausfall = (a.urlaubstage + a.krankentage) / (a.arbeitstage - a.urlaubstage - a.krankentage)
+	// Kosten pro Nacht = Honorarpreis. Der Bruttolohn wird daraus zurückgerechnet;
+	// was über Tarif + 20 % hinausgeht, ist der Anfahrtsanteil im Lohn.
+	const faktor = (1 + a.sozial + a.umlagen) * (1 + ausfall)
+	const summe = berechne(entfernung).summe / faktor
+	const tarif = a.tarif * (1 + a.uebertarif)
+	const fahrt = anfahrt(entfernung)
 	const posten = [
-		{ name: 'Grundhonorar Nachtdienst', betrag: Math.round(grundhonorar().summe) },
+		{ name: 'Notdienstvergütung ADEXA-Tarif 2026, ab 11. Berufsjahr (18:30–8:00)', betrag: a.tarif },
+		{ name: 'Übertarifliche Bezahlung 20 %', betrag: a.tarif * a.uebertarif },
+		{ name: `${fahrt.name}, als Lohnanteil`, betrag: Math.max(0, summe - tarif) },
+	]
+	const mitAbgaben = summe * (1 + a.sozial + a.umlagen)
+	const kosten = [
+		{ name: 'Bruttolohn', betrag: summe },
+		{ name: `Arbeitgeberanteil Sozialversicherung ${prozent(a.sozial)}`, betrag: summe * a.sozial },
+		{ name: `Umlagen U1–U3 und Berufsgenossenschaft ca. ${prozent(a.umlagen)}`, betrag: summe * a.umlagen },
 		{
-			name: `Anfahrt ${km} km × ${cent.format(KM_SATZ)} + ${stunden.toFixed(1).replace('.', ',')} h Fahrzeit`,
-			betrag: km * KM_SATZ + stunden * FAHRZEIT_SATZ,
+			name: `Urlaub und Krankheit (${a.urlaubstage} + ${a.krankentage} Tage) ${prozent(ausfall)}`,
+			betrag: mitAbgaben * ausfall,
 		},
 	]
-
-	const summe = Math.round(posten.reduce((s, p) => s + p.betrag, 0) / 10) * 10
-	return { posten, summe }
+	return { posten, summe, kosten, kostenSumme: mitAbgaben * (1 + ausfall) }
 }
 
 function grundhonorar() {
@@ -83,8 +112,8 @@ const el = {
 	preis: document.querySelector('#preis'),
 	info: document.querySelector('#ergebnis-info'),
 	posten: document.querySelector('#posten'),
-	fonds: document.querySelector('#fonds'),
 	vergleichPosten: document.querySelector('#vergleich-posten'),
+	vergleichTitel: document.querySelector('#vergleich-titel'),
 	liste: document.querySelector('#apotheken-liste'),
 	status: document.querySelector('#status'),
 	senden: document.querySelector('#senden'),
@@ -169,33 +198,53 @@ function markiere(index) {
 
 const ortsname = (e) => e.ort.split(',').find((teil) => !/^\s*\d/.test(teil))?.trim() || e.ort
 
+const zeilen = (liste) =>
+	liste.map((p) => `<li><span>${maskiere(p.name)}</span><span>${euro.format(p.betrag)}</span></li>`).join('')
+
 function zeige(hinweis) {
+	const anstellung = form.art.value === 'anstellung'
+	// Honorarvertrag und Rechtsgrundlagen zur Selbständigkeit nur bei Honorar zeigen.
+	for (const s of document.querySelectorAll('[data-nur-honorar]')) s.hidden = anstellung
 	if (!entfernung) {
-		el.titel.textContent = 'Ihr Honorar'
+		el.titel.textContent = anstellung ? 'Ihre Kosten pro Monat' : 'Ihr Honorar'
 		el.preis.textContent = '– €'
 		el.info.textContent = hinweis || 'Wählen Sie Ihre Apotheke aus der Liste.'
 		form.classList.remove('hat-ergebnis')
-		el.fonds.hidden = true
 		return
 	}
 
-	const { posten, summe } = berechne(entfernung)
-	el.titel.textContent = `Nachtdienst in ${ortsname(entfernung)}`
-	el.preis.textContent = euro.format(summe)
-	el.info.textContent = hinweis || `${DIENSTBEGINN}–${DIENSTENDE} Uhr, inklusive Anfahrt aus Nauen (ca. ${entfernung.km} km)`
-	const rest = summe - NNF.betrag
-	el.fonds.innerHTML = `
-		<dt>Notdienstfonds zahlt Ihnen</dt><dd>− ${euro.format(NNF.betrag)}</dd>
-		<dt>${rest > 0 ? 'Ihr Eigenanteil' : 'Bleibt Ihnen übrig'}</dt><dd>${euro.format(Math.abs(rest))}</dd>`
-	el.fonds.hidden = false
-	el.posten.innerHTML = posten
-		.map((p) => `<li><span>${maskiere(p.name)}</span><span>${euro.format(p.betrag)}</span></li>`)
-		.join('')
-	const grund = grundhonorar()
-	el.vergleichPosten.innerHTML = [
-		...grund.posten.map((p) => `<li><span>${p.name}</span><span>${euro.format(p.betrag)}</span></li>`),
-		`<li class="summe"><span>Grundhonorar</span><span>${euro.format(grund.summe)}</span></li>`,
-	].join('')
+	const ort = ortsname(entfernung)
+	const fahrt = `inklusive Anfahrt aus Nauen (ca. ${entfernung.km} km)`
+	if (anstellung) {
+		const l = lohn(entfernung)
+		const proMonat = 365 / 20 / 12
+		el.titel.textContent = `Nachtdienst in ${ort} · Anstellung`
+		// Anstellung: nur die Monatskosten bei einem Notdienst alle 20 Tage (365 / 20 / 12 ≈ 1,5 Dienste).
+		el.preis.innerHTML = `${euro.format(l.kostenSumme * proMonat)} <small>pro Monat</small>`
+		el.info.textContent =
+			hinweis ||
+			`Ihre Kosten inkl. Arbeitgeberanteil bei einem Notdienst alle 20 Tage, ${DIENSTBEGINN}–${DIENSTENDE} Uhr, ${fahrt}`
+		el.posten.innerHTML =
+			zeilen(l.posten) + `<li class="summe"><span>Bruttolohn pro Nacht</span><span>${euro.format(l.summe)}</span></li>`
+		el.vergleichTitel.hidden = true
+		el.vergleichPosten.innerHTML =
+			zeilen(l.kosten.slice(1)) +
+			`<li class="summe"><span>Kosten pro Nacht</span><span>${euro.format(l.kostenSumme)}</span></li>` +
+			`<li class="summe"><span>Kosten pro Monat (alle 20 Tage, Ø ${proMonat.toFixed(1).replace('.', ',')} Dienste)</span><span>${euro.format(l.kostenSumme * proMonat)}</span></li>`
+	} else {
+		const { posten, summe } = berechne(entfernung)
+		el.titel.textContent = `Nachtdienst in ${ort} · Honorar`
+		el.preis.innerHTML = `${euro.format(summe)} <small>pro Nacht</small>`
+		el.info.textContent = hinweis || `${DIENSTBEGINN}–${DIENSTENDE} Uhr, ${fahrt}`
+		// Grundhonorar eingerückt direkt darunter aufschlüsseln (= Kosten einer angestellten Nacht).
+		const unter = grundhonorar()
+			.posten.map((p) => `<li class="unter"><span>${maskiere(p.name)}</span><span>${euro.format(p.betrag)}</span></li>`)
+			.join('')
+		el.posten.innerHTML = zeilen(posten.slice(0, 1)) + unter + zeilen(posten.slice(1))
+		el.vergleichTitel.hidden = true
+		el.vergleichPosten.innerHTML = ''
+	}
+
 	form.classList.add('hat-ergebnis')
 }
 
@@ -205,6 +254,7 @@ function meldung(text, art) {
 	el.status.hidden = false
 }
 
+for (const radio of form.querySelectorAll('input[name="art"]')) radio.addEventListener('change', () => zeige())
 form.apotheke.addEventListener('focus', oeffneListe)
 form.apotheke.addEventListener('click', oeffneListe)
 form.apotheke.addEventListener('blur', schliesseListe)
@@ -248,6 +298,8 @@ form.addEventListener('submit', (event) => {
 		'',
 		`wir interessieren uns für Ihr Angebot, Notdienste in unserer Apotheke zu übernehmen${zeilen.length ? ':' : '.'}`,
 		...(zeilen.length ? ['', ...zeilen] : []),
+		'',
+		`Gewünschte Beschäftigung: ${form.art.value === 'anstellung' ? 'Anstellung' : 'Honorarbasis'}`,
 		'',
 		'Mit freundlichen Grüßen',
 	].join('\n')
