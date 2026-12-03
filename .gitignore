@@ -12,3 +12,6 @@ unterlagen/
 # Private Notizen und lokale Einstellungen – Repo ist öffentlich
 TODO.md
 .claude/
+
+# Notdienst-Analyse: Klartext und Daten (verschlüsselt in public/analyse/)
+/analyse/
