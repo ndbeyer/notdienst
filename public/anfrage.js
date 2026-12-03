@@ -53,6 +53,7 @@ const el = {
 	info: document.querySelector('#ergebnis-info'),
 	posten: document.querySelector('#posten'),
 	liste: document.querySelector('#apotheken-liste'),
+	loeschen: document.querySelector('#apotheke-loeschen'),
 	status: document.querySelector('#status'),
 	senden: document.querySelector('#senden'),
 }
@@ -121,6 +122,7 @@ function schliesseListe() {
 
 function uebernimm(a) {
 	form.apotheke.value = eintrag(a)
+	el.loeschen.hidden = false
 	schliesseListe()
 	waehleApotheke()
 }
@@ -176,7 +178,19 @@ for (const radio of form.querySelectorAll('input[name="art"]')) radio.addEventLi
 form.apotheke.addEventListener('focus', oeffneListe)
 form.apotheke.addEventListener('click', oeffneListe)
 form.apotheke.addEventListener('blur', schliesseListe)
+// Löschen-Knopf nur zeigen, wenn etwas im Feld steht.
+const zeigeLoeschen = () => (el.loeschen.hidden = !form.apotheke.value)
+el.loeschen.addEventListener('mousedown', (event) => event.preventDefault())
+el.loeschen.addEventListener('click', () => {
+	form.apotheke.value = ''
+	zeigeLoeschen()
+	entfernung = null
+	zeige()
+	form.apotheke.focus()
+	oeffneListe()
+})
 form.apotheke.addEventListener('input', () => {
+	zeigeLoeschen()
 	oeffneListe()
 	// Text geändert: altes Ergebnis passt nicht mehr.
 	if (!waehleApotheke() && entfernung) {
@@ -225,4 +239,5 @@ form.addEventListener('submit', (event) => {
 	meldung(`Ihr E-Mail-Programm öffnet sich. Falls nicht, schreiben Sie bitte an ${EMAIL} oder rufen Sie an: ${TELEFON}.`, 'ok')
 })
 
+zeigeLoeschen()
 zeige()

@@ -9,7 +9,7 @@
 			content="Dr. Andreas Beyer, promovierter Apotheker, übernimmt Ihren Apotheken-Notdienst: Nachtdienste von 18 bis 8 Uhr, auch am Wochenende und an Feiertagen."
 		/>
 		<link rel="icon" href="/img/logo.svg?v=3" type="image/svg+xml" />
-		<link rel="stylesheet" href="/styles.css?v=47" />
+		<link rel="stylesheet" href="/styles.css?v=48" />
 	</head>
 	<body>
 
@@ -95,7 +95,7 @@
 									<div class="art-wahl">
 										<label>
 											<input type="radio" name="art" value="anstellung" checked />
-											<span><strong>Anstellung</strong><small>Lohn nach ADEXA-Tarif, über Ihre Lohnabrechnung</small></span>
+											<span><strong>Anstellung</strong><small>Fester Lohn pro Nacht, über Ihre Lohnabrechnung</small></span>
 										</label>
 										<label>
 											<input type="radio" name="art" value="honorar" />
@@ -117,6 +117,7 @@
 												aria-controls="apotheken-liste"
 												aria-autocomplete="list"
 											/>
+											<button type="button" id="apotheke-loeschen" class="loeschen" aria-label="Eingabe löschen" hidden>×</button>
 											<ul id="apotheken-liste" class="auswahl-liste" role="listbox" hidden></ul>
 										</div>
 										</div>
@@ -356,6 +357,6 @@
 				<span><a href="/impressum">Impressum</a> · <a href="/datenschutz">Datenschutz</a> · Apothekenliste: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap-Mitwirkende</a></span>
 			</div>
 		</footer>
-		<script src="/anfrage.js?v=39" defer></script>
+		<script src="/anfrage.js?v=40" defer></script>
 	</body>
 </html>
