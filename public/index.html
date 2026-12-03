@@ -84,25 +84,12 @@
 
 			<section id="honorar">
 				<div class="wrap">
-					<h2>Ihr Notdienst – größtenteils aus dem Notdienstfonds bezahlt</h2>
-					<p class="lead">Wählen Sie Beschäftigungsart und Apotheke und sehen Sie, was ein Nachtdienst kostet.</p>
+					<h2>Was kostet Ihr Notdienst?</h2>
+					<p class="lead">Wählen Sie Apotheke und Beschäftigungsart – Sie sehen sofort den Preis pro Nacht inklusive Anfahrt.</p>
 
 					<form id="anfrage" class="anfrage" novalidate>
 						<div class="rechner">
 							<div class="eingabe">
-								<fieldset class="feld art">
-									<legend>Beschäftigungsart</legend>
-									<div class="art-wahl">
-										<label>
-											<input type="radio" name="art" value="anstellung" checked />
-											<span><strong>Anstellung</strong><small>Fester Lohn pro Nacht, über Ihre Lohnabrechnung</small></span>
-										</label>
-										<label>
-											<input type="radio" name="art" value="honorar" />
-											<span><strong>Honorar</strong><small>Selbständige Vertretung, Rechnung pro Dienst</small></span>
-										</label>
-									</div>
-								</fieldset>
 								<div class="feld">
 									<label for="apotheke">Ihre Apotheke</label>
 									<div class="ort-zeile">
@@ -122,6 +109,19 @@
 										</div>
 										</div>
 								</div>
+								<fieldset class="feld art">
+									<legend>Beschäftigungsart</legend>
+									<div class="art-wahl">
+										<label>
+											<input type="radio" name="art" value="anstellung" checked />
+											<span><strong>Anstellung</strong><small>Fester Lohn pro Nacht, über Ihre Lohnabrechnung</small></span>
+										</label>
+										<label>
+											<input type="radio" name="art" value="honorar" />
+											<span><strong>Honorar</strong><small>Selbständige Vertretung, Rechnung pro Dienst</small></span>
+										</label>
+									</div>
+								</fieldset>
 								<div class="absenden">
 									<button class="button" type="submit" id="senden">Anfrage senden</button>
 									<span class="hinweis">Oder direkt anrufen: <a href="tel:+491629873949">0162 987 3949</a></span>
