@@ -9,7 +9,7 @@
 			content="Dr. Andreas Beyer, promovierter Apotheker, übernimmt Ihren Apotheken-Notdienst: Nachtdienste von 18 bis 8 Uhr, auch am Wochenende und an Feiertagen."
 		/>
 		<link rel="icon" href="/img/logo.svg?v=3" type="image/svg+xml" />
-		<link rel="stylesheet" href="/styles.css?v=45" />
+		<link rel="stylesheet" href="/styles.css?v=47" />
 	</head>
 	<body>
 
@@ -85,11 +85,24 @@
 			<section id="honorar">
 				<div class="wrap">
 					<h2>Ihr Notdienst – größtenteils aus dem Notdienstfonds bezahlt</h2>
-					<p class="lead">Wählen Sie Ihre Apotheke und sehen Sie, was nach der Fondspauschale übrig bleibt.</p>
+					<p class="lead">Wählen Sie Beschäftigungsart und Apotheke und sehen Sie, was ein Nachtdienst kostet.</p>
 
 					<form id="anfrage" class="anfrage" novalidate>
 						<div class="rechner">
 							<div class="eingabe">
+								<fieldset class="feld art">
+									<legend>Beschäftigungsart</legend>
+									<div class="art-wahl">
+										<label>
+											<input type="radio" name="art" value="anstellung" checked />
+											<span><strong>Anstellung</strong><small>Lohn nach ADEXA-Tarif, über Ihre Lohnabrechnung</small></span>
+										</label>
+										<label>
+											<input type="radio" name="art" value="honorar" />
+											<span><strong>Honorar</strong><small>Selbständige Vertretung, Rechnung pro Dienst</small></span>
+										</label>
+									</div>
+								</fieldset>
 								<div class="feld">
 									<label for="apotheke">Ihre Apotheke</label>
 									<div class="ort-zeile">
@@ -119,7 +132,6 @@
 								<p class="ergebnis-titel" id="ergebnis-titel">Ihr Honorar</p>
 								<p class="preis" id="preis">– €</p>
 								<p class="ergebnis-info" id="ergebnis-info">Wählen Sie Ihre Apotheke aus der Liste.</p>
-								<dl class="fonds" id="fonds" hidden></dl>
 								<details class="aufschluesselung">
 									<summary>Wie setzt sich das zusammen?</summary>
 									<ul id="posten"></ul>
@@ -193,7 +205,7 @@
 				</div>
 			</section>
 
-			<section id="vertrag">
+			<section id="vertrag" data-nur-honorar hidden>
 				<div class="wrap prose">
 					<h2>Honorarvertrag (Entwurf)</h2>
 					<ul class="chips">
@@ -219,7 +231,7 @@
 				</div>
 			</section>
 
-			<section id="selbstaendigkeit">
+			<section id="selbstaendigkeit" data-nur-honorar hidden>
 				<div class="wrap prose">
 					<h2>Selbständige Vertretung: die Rechtsgrundlagen</h2>
 
@@ -344,6 +356,6 @@
 				<span><a href="/impressum">Impressum</a> · <a href="/datenschutz">Datenschutz</a> · Apothekenliste: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">© OpenStreetMap-Mitwirkende</a></span>
 			</div>
 		</footer>
-		<script src="/anfrage.js?v=28" defer></script>
+		<script src="/anfrage.js?v=39" defer></script>
 	</body>
 </html>

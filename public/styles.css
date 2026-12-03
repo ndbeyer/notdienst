@@ -673,6 +673,76 @@ details.contract h3:first-of-type {
 	border-radius: 10px;
 }
 
+/* Beschäftigungsart: zwei Karten zur Auswahl */
+.art {
+	margin: 0;
+	padding: 0;
+	border: 0;
+	min-width: 0;
+}
+
+.art legend {
+	margin-bottom: 6px;
+	padding: 0;
+	font-size: 14px;
+	font-weight: 600;
+	color: var(--muted);
+}
+
+.art-wahl {
+	display: grid;
+	grid-template-columns: 1fr 1fr;
+	gap: 8px;
+}
+
+.art-wahl label {
+	position: relative;
+	cursor: pointer;
+}
+
+.anfrage .art-wahl input {
+	position: absolute;
+	width: 1px;
+	height: 1px;
+	opacity: 0;
+}
+
+.art-wahl span {
+	display: grid;
+	gap: 2px;
+	height: 100%;
+	padding: 12px 14px;
+	border: 1px solid var(--border);
+	border-radius: 10px;
+	background: var(--bg);
+	line-height: 1.35;
+}
+
+.art-wahl strong {
+	font-size: 16px;
+}
+
+.art-wahl small {
+	font-size: 13px;
+	color: var(--muted);
+}
+
+.art-wahl input:checked + span {
+	border-color: var(--green);
+	background: rgb(10 125 79 / 7%);
+	box-shadow: inset 0 0 0 1px var(--green);
+}
+
+.art-wahl input:focus-visible + span {
+	outline: 3px solid rgb(95 211 160 / 40%);
+}
+
+@media (max-width: 420px) {
+	.art-wahl {
+		grid-template-columns: 1fr;
+	}
+}
+
 .hinweis {
 	margin: 0;
 	font-size: 14px;
@@ -768,6 +838,13 @@ details.contract h3:first-of-type {
 	line-height: 1.1;
 }
 
+.preis small {
+	font-size: 0.3em;
+	font-weight: 600;
+	letter-spacing: 0;
+	opacity: 0.85;
+}
+
 .aufschluesselung {
 	display: none;
 	margin-top: 16px;
@@ -804,20 +881,6 @@ details.contract h3:first-of-type {
 
 .aufschluesselung p {
 	opacity: 0.85;
-}
-
-.aufschluesselung .vergleich-titel {
-	margin-top: 20px;
-	font-weight: 700;
-	opacity: 1;
-}
-
-/* Unterposten (Aufschlüsselung des Grundhonorars), eingerückt */
-.aufschluesselung li.unter {
-	padding-left: 16px;
-	font-size: 13px;
-	opacity: 0.8;
-	border-bottom-style: dashed;
 }
 
 .aufschluesselung li.summe {
